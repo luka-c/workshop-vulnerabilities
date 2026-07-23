@@ -1,0 +1,27 @@
+h1 {
+	margin-bottom: 3rem;
+}
+
+.flex {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-inline: 0.25rem;
+}
+
+.post {
+	border: 1px solid #ccc;
+	padding: 0.875rem 0.875rem 0;
+	margin-bottom: 1rem;
+	border-radius: 8px;
+}
+
+textarea {
+	margin-bottom: 1rem;
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
