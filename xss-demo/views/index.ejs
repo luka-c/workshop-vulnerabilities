@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Forum XSS</title>
+
+        <link rel="icon" type="image/x-icon" href="/favicon.ico">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/light.css">
+        <link rel="stylesheet" href="index.css">
+    </head>
+    <body>
+        <h1>Forum App</h1>
+
+        <% if (user) { %>
+            <div class="flex">
+                <p>Logged in as: <strong><%= user %></strong></p>
+                <a href="/logout">Logout</a>
+            </div>
+            
+            <form action="/create-post" method="POST" style="margin-bottom: 2rem;">
+                <textarea 
+                    name="content" 
+                    placeholder="What's on your mind?" 
+                    rows="4" 
+                    required></textarea>
+
+                <button type="submit">Submit Post</button>
+            </form>
+        <% } else { %>
+            <p><a href="/login">Log in or Sign up</a> to post.</p>
+        <% } %>
+
+        <h3>Recent Posts</h3>
+        
+        <% if (posts.length === 0) { %>
+            <p>No posts yet.</p>
+        <% } else { %>
+            <% posts.forEach(post => { %>
+                <div class="post">
+                    <small><strong><%= post.author %></strong> says:</small>
+                    <p><%- post.content %></p> 
+                </div>
+            <% }) %>
+        <% } %>
+    </body>
+</html>

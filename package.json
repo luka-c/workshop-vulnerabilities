@@ -1,0 +1,38 @@
+{
+	"name": "workshop-vulnerabilities",
+	"version": "1.0.0",
+	"description": "Showcase of XSS and SQL injection vulnerabilities",
+	"license": "MIT",
+	"author": "Luka Čičak",
+	"type": "module",
+	"scripts": {
+		"xss": "node xss-demo/index.js",
+		"xss-fixed": "node xss-demo-fixed/index.js",
+		"sqli": "node sql-injection-demo/index.js",
+		"sqli-fixed": "node sql-injection-demo-fixed/index.js"
+	},
+	"prettier": {
+		"$schema": "http://json.schemastore.org/prettierrc",
+		"printWidth": 80,
+		"endOfLine": "lf",
+		"useTabs": true,
+		"arrowParens": "always",
+		"quoteProps": "consistent",
+		"bracketSpacing": true,
+		"singleQuote": false,
+		"semi": true,
+		"trailingComma": "es5",
+		"bracketSameLine": false,
+		"htmlWhitespaceSensitivity": "ignore"
+	},
+	"dependencies": {
+		"cookie-parser": "^1.4.7",
+		"ejs": "^6.0.1",
+		"escape-html": "^1.0.3",
+		"express": "^5.2.1",
+		"sqlite3": "^6.0.1"
+	},
+	"allowScripts": {
+		"sqlite3@6.0.1": true
+	}
+}

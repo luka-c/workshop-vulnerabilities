@@ -1,0 +1,17 @@
+body {
+	display: grid;
+	place-items: center;
+	place-content: center;
+	height: 100dvh;
+	margin: 0 auto;
+	gap: 2rem;
+}
+
+input {
+	width: 350px;
+}
+
+.buttons {
+	display: flex;
+	justify-content: flex-end;
+}

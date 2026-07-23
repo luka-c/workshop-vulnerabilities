@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Injection Demo</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/light.css">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h1>SQL Injection Demo</h1>
+    
+    <form action="/login" method="POST">
+        <div>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username">
+        </div>
+
+        <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password">
+        </div>
+
+        <div class="buttons">
+            <button type="submit">Login</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <% if (query) { %>
+        <h3>Executed SQL Query</h3>
+        <div class="code-block"><%= query %></div>
+    <% } %>
+
+    <% if (error) { %>
+        <h3 class="error">Database Error</h3>
+        <p><%= error %></p>
+    <% } %>
+
+    <% if (results) { %>
+        <h3>Query Results</h3>
+
+        <% if (results.length > 0) { %>
+            <table>
+                <thead>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Role</th>
+                </thead>
+
+                <% results.forEach(user => { %>
+                    <tr>
+                        <td><%= user.id %></td>
+                        <td><%= user.username %></td>
+                        <td><%= user.password %></td>
+                        <td><%= user.role %></td>
+                    </tr>
+                <% }) %>
+            </table>
+         <% } else { %>
+            <p class="error">Invalid credentials</p>
+        <% } %>
+    <% } %>
+</body>
+</html>
